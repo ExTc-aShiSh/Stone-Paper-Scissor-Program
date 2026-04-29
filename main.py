@@ -2,7 +2,11 @@ import random
 
 choices = ["stone", "paper", "scissor"]
 
-user = input("Enter Stone, Paper or Scissor: ").lower()
+while True:
+    user = input("Enter Stone, Paper or Scissor: ").strip().lower()
+    if user in choices:
+        break
+    print("Invalid input! Please type stone, paper, or scissor.")
 
 computer = random.choice(choices)
 
@@ -19,5 +23,4 @@ elif (user == "stone" and computer == "scissor") or \
 elif user in choices:
     print("Computer wins!")
 
-else:
-    print("Invalid input!")
+# This case cannot occur because input validation ensures a valid choice
